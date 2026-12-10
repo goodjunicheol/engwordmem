@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>영단어 암기장</title>
+<script>
+(function () {
+  var p = location.pathname, i = p.indexOf('/tests/');
+  if (i < 0) return;
+  var home = null;
+  try { home = localStorage.getItem('vocabAppHome'); } catch (e) {}
+  if (!home || home.indexOf('/tests/') >= 0) home = p.slice(0, i + 1);
+  location.replace(home + '?r=' + encodeURIComponent(p.slice(i + 1)));
+})();
+</script></head><body><p style="font:15px sans-serif;text-align:center;margin-top:40vh;color:#888">페이지를 찾을 수 없어요.</p></body></html>
